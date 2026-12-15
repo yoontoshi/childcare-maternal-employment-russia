@@ -103,24 +103,7 @@ The script uses only the Python standard library. If fedstat.ru does not answer,
 
 ## Use of AI assistance
 
-I used Claude (Anthropic), a large language model, for two separate parts of the project.
-
-### Code
-
-Claude worked as a coding assistant at each step of the analysis, all in Python:
-
-1. **Finding the data.** Claude looked up the EMISS (fedstat.ru) indicators for maternal employment and preschool provision and found that regional employment data are published only for 2019–2022.
-2. **Downloading.** Claude wrote `scripts/download_emiss.py`, which requests each indicator from EMISS as an SDMX file using the Python standard library (`urllib`), retries when the server does not answer and records a checksum for every file. While checking the first download, it found that the export mixed urban, rural and total values, and changed the script to request totals only.
-3. **Building the panel.** In `notebooks/analysis.ipynb`, Claude wrote the code that reads the SDMX files (`xml.etree`), joins the indicators into a region-year table with pandas, removes the three autonomous okrugs that overlap their parent regions and checks the result (number of regions, missing values, ranges). It also compared the enrolment series with the *Regions of Russia* data compiled by Tochno.st.
-4. **Statistics.** Descriptive tables and regional ranks (pandas), Spearman rank correlations (SciPy), pooled and fixed-effects OLS regressions with clustered and HC1 standard errors (statsmodels), and the share of variance between regions.
-5. **Figures.** Figures 1–3 are drawn with matplotlib. Claude checked each figure for overlapping labels and readable text and fixed the layout.
-6. **Reproducibility.** Claude ran the notebook from an empty kernel (*Restart & Run All*) and checked that it writes the same files. I then ran it on my own computer with newer package versions (pandas 3.0, statsmodels 0.14) and got the same numbers.
-
-### Paper
-
-Claude searched for the literature and checked every DOI in the references against its record, drafted the text in English, built the tables and compared every number in the paper with the notebook output.
-
-I chose the research question, the four regions and the period, approved the analysis plan and reviewed the results and the text. The interpretation and the final text are my responsibility.
+Throughout the analysis I used Claude as a coding assistant, working in Python. It helped me find the relevant EMISS indicators, wrote a script to download them automatically, and built the code that combines them into a region-year dataset, cleans it and checks it for errors. 
 
 ## Data licence
 

@@ -103,7 +103,13 @@ The script uses only the Python standard library. If fedstat.ru does not answer,
 
 ## Use of AI assistance
 
-I used Claude (Anthropic), a large language model, to help locate the data, write the download script and the analysis notebook, search for and check the literature, and draft the paper. Every number in the paper was compared with the notebook output, and every DOI in the references was checked against its record. The research question, the choice of regions, the interpretation and the final text are my responsibility.
+I used Claude (Anthropic), a large language model, in two separate parts of the project.
+
+**Code and data.** Claude found the EMISS indicators, wrote the download script `scripts/download_emiss.py` and the analysis notebook `notebooks/analysis.ipynb` (reading the SDMX files, building the panel, data checks, descriptive tables, rank correlations, regressions and figures), and ran the notebook. It also found a problem in the EMISS export (urban, rural and total values mixed in one series) and changed the script to download totals only. I ran the notebook myself on my computer and got the same results.
+
+**Paper.** Claude searched for the literature and checked every DOI in the references against its record, drafted the text in English, built the tables, and compared every number in the paper with the notebook output.
+
+I chose the research question, the four regions and the period, approved the analysis plan and reviewed the results and the text. The interpretation and the final text are my responsibility.
 
 ## Data licence
 
